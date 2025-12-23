@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Document{% endblock %}</title>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+        .item {
+            background-color: #ff0000;
+            border: 1px solid #000000;
+            padding: 20px;
+            text-align: center;
+        }
+        
+    </style>
+</head>
+<body>
+    <main>
+        {% block content %}Йоу, я крутой
+        <div class="container">
+            <div class="item"><h1>g</h1></div>
+            <div class="item"><h1>h</h1></div>
+            <div class="item"><h1>js</h1></div>
+            <div class="item"><h1>r</h1></div>
+        </div>
+        
+        
+        
+        
+        {% endblock %}
+    </main>
+</body>
+</html>

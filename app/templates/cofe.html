@@ -1,0 +1,68 @@
+<!-- app/templates/cofe.html -->
+{% extends "base.html" %}  <!-- Наследуем от base.html -->
+
+{% block content %}
+<h1>База данных кофе</h1>
+
+<!-- Форма для добавления нового кофе -->
+<form method="POST" action="/cofe/add" class="mb-4 p-3 border rounded">
+    <h3>Добавить новый кофе</h3>
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" name="name" class="form-control mb-2" placeholder="Название" required>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="type" class="form-control mb-2" placeholder="Вид кофе" required>
+        </div>
+        <div class="col-md-4">
+            <input type="number" step="0.01" name="price" class="form-control mb-2" placeholder="Цена" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <input type="number" name="grams" class="form-control mb-2" placeholder="Граммы" required>
+        </div>
+        <div class="col-md-4">
+            <input type="date" name="supply_date" class="form-control mb-2" required>
+        </div>
+        <div class="col-md-4">
+            <input type="date" name="expiration_date" class="form-control mb-2" required>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Добавить</button>
+</form>
+
+<!-- Таблица со списком кофе -->
+<h3>Список кофе</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Вид</th>
+            <th>Цена</th>
+            <th>Граммы</th>
+            <th>Поставка</th>
+            <th>Годен до</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for coffee in coffees %}
+        <tr>
+            <!-- coffee[0] - ID, coffee[1] - name, coffee[2] - type и т.д. -->
+            <td>{{ coffee[1] }}</td>  <!-- Название -->
+            <td>{{ coffee[2] }}</td>  <!-- Вид -->
+            <td>{{ coffee[3] }} ₽</td>  <!-- Цена -->
+            <td>{{ coffee[4] }} г</td>  <!-- Граммы -->
+            <td>{{ coffee[5] }}</td>  <!-- Дата поставки -->
+            <td>{{ coffee[6] }}</td>  <!-- Срок годности -->
+            <td>
+                <!-- Ссылка для удаления с подтверждением -->
+                <a href="/cofe/delete/{{ coffee[0] }}" class="btn btn-danger btn-sm" 
+                   onclick="return confirm('Удалить?')">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
